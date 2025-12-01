@@ -1,0 +1,322 @@
+@import url(reset.css);
+
+/* Локальне підключення шрифтів */
+@import url(fonts.css);
+
+body {
+    font-family: 'Manrope', 'Arial', sans-serif;
+}
+
+/* Limit container */
+div[class$="__container"] {
+    width: 90%;
+    max-width: 1392px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    padding: 25px 0;
+    background-color: lavenderblush;
+}
+
+.header-menu__item {
+    display: inline-block;
+}
+
+.header-menu__item:not(:last-child) {
+    margin-right: 15px;
+}
+
+/* Introduction part */
+.practice__introduction h1 {
+    font-size: 25px;
+}
+
+/* Practice part */
+.practice {
+    padding: 35px 0;
+}
+
+.practice__field {
+    margin-top: 25px;
+}
+
+.practice-field__title--big {
+    font-size: 21px;
+}
+
+.practice-field__playground {
+    height: 205px;
+    border-radius: 5px;
+    margin-top: 15px;
+
+    display: flex;
+}
+
+.practice-field__box {
+    width: 150px;
+    height: 150px;
+    border-radius: 5px;
+    background-color: #d23c3c;
+}
+
+.practice-field__playground--justify {
+    background-color: #98d05fc2;
+}
+
+.practice-field__playground--justify {
+    justify-content: space-between;
+}
+
+.practice-field__playground--around {
+    justify-content: space-around;
+}
+
+.practice-field__playground--evenly {
+    justify-content: space-evenly;
+}
+
+.practice-field__playground--align {
+    background-color: #5f9dd0c2;
+}
+
+.practice-field__playground--align-center {
+    justify-content: space-around;
+    align-items: center;
+}
+
+.practice-field__playground--align-end {
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.practice-field__playground--self {
+    background-color: #c55fd0c2;
+}
+
+.practice-field__playground--self-start > .practice-field__box {
+    align-self: flex-start;
+}
+
+.practice-field__playground--self-center > .practice-field__box {
+    align-self: center;
+}
+
+.practice-field__playground--self-end > .practice-field__box {
+    align-self: flex-end;
+}
+
+.practice-field__playground--order {
+    background-color: #5fd0cec2;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.practice-field__playground--order > .practice-field__box {
+    font-size: 29px;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.practice-field__playground--order > .practice-field__box--first {
+    order: 1;
+}
+
+.practice-field__playground--order > .practice-field__box--second {
+    order: 2;
+}
+
+/* Footer */
+footer {
+    padding: 25px 0;
+    background-color: lavenderblush;
+}
+
+footer .footer__text {
+    text-align: center;
+}
+
+footer .footer__text > a {
+    color: blue;
+    text-decoration: underline;
+}
+
+/* Practice */
+.featured {
+    font-family: 'Lato', sans-serif;
+    padding: 82px 0;
+}
+
+.featured__title {
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 125%;
+    color: #2f302c;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+}
+
+.tabs__list .tabs__item {
+    display: inline-block;
+}
+
+.featured__tabs {
+    margin: 36px 0 72px 0;
+}
+
+.tabs__list .tabs__item {
+    padding-bottom: 8px;
+    position: relative;
+    cursor: pointer;
+}
+
+.tabs__list .tabs__item:not(:last-child) {
+    margin-right: 48px;
+}
+
+.tabs__item::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 1.70px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: #2f302c;
+    transition: width 0.3s ease-in-out;
+}
+
+.tabs__item--active::after {
+    width: 100%;
+}
+
+.tabs__item:hover::after {
+    width: 100%;
+}
+
+.products-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 72px 36px;
+}
+
+.product-item {
+    /* Формула - 100% / кількість-колонок - ((розмір-gap * (кількість-колонок - 1)) / кількість-колонок) */
+    /* flex: flex-grow flex-shrink flex-basis */
+    flex: 0 1 calc(100% / 3 - ((36px * (3 - 1)) / 3));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-item__image {
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.product-item__image:hover img {
+    scale: 1.1;
+}
+
+.product-item__image img {
+    width: 100%;
+    height: 100%;
+    transition: scale 0.3s ease-in-out;
+}
+
+.product-item__title {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.25; /* 20/16 */
+    color: #2f302c;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.product-item__rating {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.product-item__rating svg {
+    fill: #2f302c;
+}
+
+.product-item__price {
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.4; /* 28/20 */
+    text-align: center;
+    color: #2f302c;
+}
+
+/* Why choose us */
+.benefits {
+    font-family: 'Lato', sans-serif;
+    padding: 82px 0;
+}
+
+.benefits__container--medium {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.benefits__title {
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.25;
+    text-align: center;
+    color: #2f302c;
+    margin-bottom: 72px;
+}
+
+.benefits__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 68px;
+}
+
+.benefit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Формула - 100% / кількість-колонок - ((розмір-gap * (кількість-колонок - 1)) / кількість-колонок) */
+    /* flex: flex-grow flex-shrink flex-basis */
+    flex: 0 0 calc(100% / 3 - ((68px * (3 - 1)) / 3));
+}
+
+.benefit-item__image {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 24px;
+}
+
+.benefit-item__title {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
+    color: #2f302c;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.benefit-item__text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
+    color: #7e7f7c;
+}
